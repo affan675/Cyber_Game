@@ -1,0 +1,92 @@
+/* ===== RESPONSIVE.CSS – ALL RESPONSIVE LOGIC ISOLATED HERE ===== */
+
+/* ---------- FLUID TYPOGRAPHY & SPACING ---------- */
+html {
+  font-size: clamp(14px, 1.3vw, 18px);
+}
+
+#top-banner {
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Dashboard grid remains fixed columns, but sidebar width adapts with clamp */
+.dashboard-grid {
+  grid-template-columns: clamp(200px, 22vw, 280px) 1fr;
+}
+
+/* ---------- CONTAINER QUERIES for widget internal layouts ---------- */
+/* Enable container queries on widgets */
+.widget {
+  container-type: inline-size;
+}
+
+/* Default widget content (column) */
+.widget-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* When the widget card is wide enough, switch to row */
+@container (min-width: 380px) {
+  .widget-content {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  
+  .threat-stats .stat {
+    flex: 1 1 auto;
+  }
+}
+
+/* Adjust toggle alignment inside container */
+@container (min-width: 450px) {
+  .toggle-switch {
+    align-self: flex-end;
+  }
+}
+
+/* Sidebar system status widget internal layout change */
+.system-status {
+  container-type: inline-size;
+}
+
+@container (min-width: 200px) {
+  .status-bar {
+    flex-direction: row;
+  }
+}
+
+/* ---------- TRADITIONAL MEDIA QUERIES (only if needed for fallback) ---------- */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  
+  #sidebar {
+    clip-path: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(0,255,65,0.2);
+  }
+  
+  #central-console {
+    padding: 1rem;
+  }
+  
+  .threat-grid {
+    min-height: 350px;
+  }
+}
+
+/* Ensure smooth font scaling for very small devices */
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+  
+  .banner-content h1 {
+    font-size: 1.3rem;
+  }
+}

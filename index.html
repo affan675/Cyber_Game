@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Affan Adil's CyberSecurity Command Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+  <!-- TOP TERMINAL BANNER -->
+  <header id="top-banner">
+    <div class="banner-content">
+      <h1>Affan Adil's CyberSecurity Command Center</h1>
+      <div class="prompt-line">
+        <span class="prompt">root@command-center:~$</span>
+        <span class="cmd">systemctl start defense</span>
+        <span class="cursor">▌</span>
+      </div>
+      <div class="status-indicators">
+        <span class="led online"></span> System Online
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR + MAIN DASHBOARD -->
+  <div class="dashboard-grid">
+    <!-- SIDEBAR NAVIGATION / STATUS -->
+    <nav id="sidebar" class="magnetic-glow">
+      <ul class="nav-list">
+        <li class="nav-item active">
+          <span class="nav-icon"></span> Threat Map
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon"></span> Live Console
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon"></span> Firewall
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon"></span> Encryption
+        </li>
+        <li class="nav-item">
+          <span class="nav-icon"></span> Logs
+        </li>
+      </ul>
+      <article class="system-status widget">
+        <h2 class="widget-title">System Status</h2>
+        <div class="status-bar">
+          <span>CPU</span>
+          <div class="bar-track"><div class="bar-fill" style="width:23%"></div></div>
+          <span>23%</span>
+        </div>
+        <div class="status-bar">
+          <span>RAM</span>
+          <div class="bar-track"><div class="bar-fill" style="width:67%"></div></div>
+          <span>67%</span>
+        </div>
+        <div class="status-bar">
+          <span>NET</span>
+          <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div>
+          <span>45%</span>
+        </div>
+      </article>
+    </nav>
+
+    <!-- MAIN LIVE THREAT MAP / CENTRAL GRID -->
+    <main id="central-console">
+      <article class="threat-grid widget magnetic-glow">
+        <div class="grid-background" aria-hidden="true"></div>
+        <div class="packet packet-x" style="top: 15%;" aria-hidden="true"></div>
+        <div class="packet packet-x" style="top: 55%; animation-delay: -2s;" aria-hidden="true"></div>
+        <div class="packet packet-y" style="left: 25%;" aria-hidden="true"></div>
+        <div class="packet packet-y" style="left: 70%; animation-delay: -3s;" aria-hidden="true"></div>
+        <div class="threat-stats widget-content">
+          <div class="stat">Threat Level: <span class="high">HIGH</span></div>
+          <div class="stat">Active Targets: <span>12</span></div>
+          <div class="stat">Packets Analyzed: <span>1.2M</span></div>
+        </div>
+        <!-- TOGGLE SWITCH -->
+        <label class="toggle-switch" for="defense-mode-toggle">
+          <input type="checkbox" id="defense-mode-toggle">
+          <span class="slider"></span>
+          <span class="label-text">Defense Mode</span>
+        </label>
+      </article>
+    </main>
+  </div>
+
+  <!-- BOTTOM SCROLLING TERMINAL LOG -->
+  <footer id="terminal-log" class="widget">
+    <div class="log-header">TERMINAL LOG</div>
+    <div class="log-output" id="log-output" role="log" aria-live="polite" aria-label="Live terminal log"></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
